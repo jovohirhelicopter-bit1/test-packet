@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cinematic 3D Space Battle</title>
+    <style>
+        /* To'liq ekranli premium kosmik muhit */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #020208;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 204, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(153, 0, 255, 0.1) 0%, transparent 50%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+            perspective: 1000px; /* 3D makon effekti uchun */
+        }
+
+        /* Kinoekran formatidagi sahna */
+        .cinema-canvas {
+            position: relative;
+            width: 1000px;
+            height: 500px;
+            background: #03030c;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 255, 204, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transform-style: preserve-3d;
+            transform: rotateX(5deg) rotateY(-5deg); /* Yengil kinematik burchak */
+        }
+
+        /* 🌌 Giperfazo Yulduzlar Oqimi (Warp Speed effekti) */
+        .stars-warp {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background-image: 
+                radial-gradient(white 1px, transparent 0),
+                radial-gradient(rgba(255,255,255,0.5) 2px, transparent 0),
+                radial-gradient(rgba(0,255,204,0.4) 1.5px, transparent 0);
+            background-size: 300px 300px, 400px 400px, 500px 500px;
+            background-position: 0 0, 50px 120px, 130px 40px;
+            animation: warpDrive 4s linear infinite;
+        }
+
+        /* 🚀 3D Detallashtirilgan Kosmik Kema */
+        .cyber-ship {
+            position: absolute;
+            left: 80px;
+            top: 220px;
+            width: 90px;
+            height: 45px;
+            background: linear-gradient(135deg, #111 0%, #222 40%, #00ffcc 100%);
+            clip-path: polygon(0 25%, 15% 0%, 55% 15%, 100% 50%, 55% 85%, 15% 100%, 0 75%, 15% 50%);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 204, 0.6));
+            animation: tacticalFlight 4s ease-in-out infinite alternate;
+            z-index: 10;
+        }
+
+        /* Kemaning neon qanot chiziqlari */
+        .cyber-ship::before {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 20%;
+            width: 50%;
+            height: 10%;
+            background: #ffffff;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+
+        /* Plazmali Turbo Olov */
+        .plasma-thrust {
+            position: absolute;
+            left: -40px;
+            top: 10px;
+            width: 40px;
+            height: 25px;
+            background: radial-gradient(circle, #fff 10%, #00ffcc 50%, transparent 90%);
+            clip-path: polygon(100% 20%, 0 50%, 100% 80%);
+            animation: thrustPulse 0.08s ease-in-out infinite alternate;
+        }
+
+        /* 🪐 Ulkan Sirli Sayyora (Dushman foni) */
+        .scifi-planet {
+            position: absolute;
+            right: -100px;
+            top: -50px;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle at 30% 30%, #440066 0%, #110022 50%, #020205 100%);
+            border-radius: 50%;
+            box-shadow: inset -30px -30px 60px rgba(0,0,0,0.9), 0 0 40px rgba(153, 0, 255, 0.2);
+            z-index: 1;
+        }
+
+        /* 🚨 Dushman Kiber-Bazasi */
+        .enemy-cruiser {
+            position: absolute;
+            right: 120px;
+            top: 180px;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #15002b, #330066);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            box-shadow: 0 0 30px rgba(153, 0, 255, 0.5);
+            animation: bossHover 5s ease-in-out infinite alternate;
+            z-index: 5;
+        }
+
+        /* Dushman qizil himoya qalqoni (Shield) */
+        .enemy-shield {
+            position: absolute;
+            right: 100px;
+            top: 160px;
+            width: 160px;
+            height: 160px;
+            border: 2px solid rgba(255, 0, 85, 0.4);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.2), inset 0 0 20px rgba(255, 0, 85, 0.2);
+            animation: shieldGlow 2s ease-in-out infinite alternate, bossHover 5s ease-in-out infinite alternate;
+            z-index: 4;
+        }
+
+        /* ⚡ Kvant Lazer Railgun (Dinamik To'lqinli) */
+        .quantum-laser {
+            position: absolute;
+            left: 170px;
+            top: 241px;
+            height: 4px;
+            background: linear-gradient(90deg, #00ffcc, #ff0055, #fff);
+            box-shadow: 0 0 20px #ff0055, 0 0 40px #00ffcc;
+            animation: railgunFire 1.5s cubic-gradient(0.1, 0.8, 0.3, 1) infinite;
+            z-index: 8;
+        }
+
+        /* 💥 Giper-Portlash va Zarrachalar (Shockwave) */
+        .shockwave {
+            position: absolute;
+            right: 220px;
+            top: 210px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 10%, #ff0055 50%, transparent 70%);
+            animation: blastWave 1.5s infinite;
+            z-index: 9;
+        }
+
+        /* Portlash parchalari (Particles) */
+        .spark-1, .spark-2 {
+            position: absolute;
+            right: 245px;
+            top: 235px;
+            width: 10px;
+            height: 10px;
+            background: #ffcc00;
+            box-shadow: 0 0 15px #ff3300;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            animation: sparkFly 1.5s infinite;
+        }
+        .spark-2 {
+            background: #00ffcc;
+            animation: sparkFly2 1.5s infinite;
+        }
+
+
+        /* --- 🚀 3D REVOLYUTSION ANIMATSIYALAR --- */
+
+        /* Kosmik Tezyurar Fon Harakati */
+        @keyframes warpDrive {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Bizning kemaning taktik manevrlari (3D burilish effektlari bilan) */
+        @keyframes tacticalFlight {
+            0% { transform: translateY(0) rotateX(10deg) rotateZ(0deg); }
+            50% { transform: translateY(-30px) rotateX(-5deg) rotateZ(2deg); }
+            100% { transform: translateY(20px) rotateX(5deg) rotateZ(-2deg); }
+        }
+
+        /* Reaktiv olov pulsatsiyasi */
+        @keyframes thrustPulse {
+            0% { transform: scaleY(0.9) scaleX(0.8); opacity: 0.7; }
+            100% { transform: scaleY(1.2) scaleX(1.4); opacity: 1; filter: drop-shadow(0 0 8px #fff); }
+        }
+
+        /* Dushman bazasining og'ir vaznli tebranishi */
+        @keyframes bossHover {
+            0% { transform: translateY(-10px) rotate(0deg); }
+            100% { transform: translateY(15px) rotate(3deg); }
+        }
+
+        /* Qalqonning pulsatsiyasi */
+        @keyframes shieldGlow {
+            0% { opacity: 0.3; border-color: rgba(255, 0, 85, 0.2); }
+            100% { opacity: 0.9; border-color: rgba(255, 0, 85, 0.8); filter: drop-shadow(0 0 15px #ff0055); }
+        }
+
+        /* Ultra Tezkor Railgun Lazer O'qi */
+        @keyframes railgunFire {
+            0% { width: 0; opacity: 0; transform: scaleY(0.3); }
+            5% { opacity: 1; transform: scaleY(1.5); }
+            25% { width: 620px; opacity: 1; transform: scaleY(1); }
+            30%, 100% { width: 620px; opacity: 0; transform: scaleY(0); }
+        }
+
+        /* To'lqinli Portlash Sfyerasi */
+        @keyframes blastWave {
+            0%, 23% { transform: scale(0); opacity: 0; }
+            25% { transform: scale(0.5); opacity: 1; filter: brightness(2); }
+            45% { transform: scale(1.8); opacity: 0; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Zarrachalarning har tomonga sochilib ketishi */
+        @keyframes sparkFly {
+            0%, 24% { transform: translate(0, 0) scale(0); opacity: 0; }
+            26% { opacity: 1; transform: translate(-30px, -40px) scale(1.5); }
+            50% { opacity: 0; transform: translate(-60px, -70px) scale(0); }
+            100% { opacity: 0; }
+        }
+        @keyframes sparkFly2 {
+            0%, 24% { transform: translate(0, 0) scale(0); opacity: 0; }
+            26% { opacity: 1; transform: translate(-20px, 50px) scale(1.2); }
+            50% { opacity: 0; transform: translate(-40px, 90px) scale(0); }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kinematik 3D Arena -->
+    <div class="cinema-canvas">
+        
+        <!-- Orqa fon oqimi -->
+        <div class="stars-warp"></div>
+        <div class="scifi-planet"></div>
+
+        <!-- Bizning Kiber-Kema -->
+        <div class="cyber-ship">
+            <div class="plasma-thrust"></div>
+        </div>
+
+        <!-- Dinamik Effektlar -->
+        <div class="quantum-laser"></div>
+        <div class="shockwave"></div>
+        <div class="spark-1"></div>
+        <div class="spark-2"></div>
+
+        <!-- Dushman Tizimi -->
+        <div class="enemy-shield"></div>
+        <div class="enemy-cruiser"></div>
+
+    </div>
+
+</body>
+</html>
